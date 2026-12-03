@@ -48,4 +48,11 @@ public class GlobalExceptionHandler {
         pd.setTitle("Erreur interne");
         return pd;
     }
+    @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    public ProblemDetail handleAuth(org.springframework.security.core.AuthenticationException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "Identifiants invalides");
+        pd.setTitle("Authentification échouée");
+        return pd;
+    }
 }
