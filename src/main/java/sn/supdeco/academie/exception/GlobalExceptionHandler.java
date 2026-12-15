@@ -55,4 +55,11 @@ public class GlobalExceptionHandler {
         pd.setTitle("Authentification échouée");
         return pd;
     }
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ProblemDetail integrite(org.springframework.dao.DataIntegrityViolationException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, "Cette ressource est référencée ailleurs et ne peut pas être supprimée");
+        pd.setTitle("Conflit d'intégrité");
+        return pd;
+    }
 }

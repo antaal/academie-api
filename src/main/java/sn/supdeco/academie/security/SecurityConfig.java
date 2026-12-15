@@ -29,7 +29,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/error").permitAll()
                         .requestMatchers("/actuator/health/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/cours/**").hasAnyRole("ADMIN", "ENSEIGNANT", "ETUDIANT")
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/filieres/**", "/api/cours/**")
+                        .hasAnyRole("ADMIN", "ENSEIGNANT", "ETUDIANT")
+                        .requestMatchers(HttpMethod.GET, "/api/etudiants/**")
+                        .hasAnyRole("ADMIN", "ENSEIGNANT")
+                        .requestMatchers(HttpMethod.PATCH, "/api/inscriptions/*/note")
+                        .hasAnyRole("ADMIN", "ENSEIGNANT")
+                        .requestMatchers("/actuator/**").hasRole("ADMIN")
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth -> oauth
