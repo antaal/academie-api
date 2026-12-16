@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .hasAnyRole("ADMIN", "ENSEIGNANT")
                         .requestMatchers(HttpMethod.PATCH, "/api/inscriptions/*/note")
                         .hasAnyRole("ADMIN", "ENSEIGNANT")
+                        .requestMatchers("/api/me/**").hasRole("ETUDIANT")
                         .requestMatchers("/actuator/**").hasRole("ADMIN")
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
