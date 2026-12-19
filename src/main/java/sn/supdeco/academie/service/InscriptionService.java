@@ -21,13 +21,16 @@ public class InscriptionService {
     private final InscriptionRepository inscriptions;
     private final EtudiantRepository etudiants;
     private final CoursRepository cours;
+    private final MailService mailService;
 
     public InscriptionService(InscriptionRepository inscriptions,
                               EtudiantRepository etudiants,
-                              CoursRepository cours) {
+                              CoursRepository cours,
+                              MailService mailService) {
         this.inscriptions = inscriptions;
         this.etudiants = etudiants;
         this.cours = cours;
+        this.mailService = mailService;
     }
 
     public InscriptionResponse inscrire(InscriptionRequest req) {
@@ -41,6 +44,7 @@ public class InscriptionService {
             throw new ConflictException("Étudiant déjà inscrit à ce cours cette année");
         }
         Inscription saved = inscriptions.save(new Inscription(etudiant, c, req.anneeUniversitaire()));
+        mailService.envoyerConfirmationInscription(etudiant, c, req.anneeUniversitaire());
         return InscriptionResponse.from(saved);
     }
 
